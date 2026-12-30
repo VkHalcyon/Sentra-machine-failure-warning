@@ -1,6 +1,6 @@
 # SENTRA — Industrial Machine Failure Warning System
 
-**Problem statement:** *Continuously analyzes multiple machine sensor readings and
+**Problem :** *Continuously analyzes multiple machine sensor readings and
 identifies abnormal patterns that may indicate an upcoming failure.*
 
 SENTRA watches **6 machines × 8 sensors = 48 live signals**, fuses them with
