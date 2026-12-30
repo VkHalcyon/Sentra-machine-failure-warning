@@ -32,26 +32,7 @@ Port already busy? PowerShell: `$env:PORT=8010; python server.py` → http://loc
 
 ---
 
-## 2-minute demo for judges
 
-1. **Open the page.** Loader → hero with rotating wireframe motor. Move your mouse:
-   the machine follows (motion capture), dotted coordinate trail + `x: / y:` labels.
-   Toggle **MOTION CAPTURE** top-right to prove it's live.
-2. **Scroll to Live Console.** Pump **P-02** already shows **WATCH / Bearing Wear**
-   (seeded early degradation — vibration 3.6 mm/s, temp rising). Read the evidence list.
-3. **Inject a fault:** select **Induction Motor M-01** → click **Bearing Wear**.
-   Watch health fall, severity climb WATCH → WARNING → CRITICAL over ~30 seconds,
-   an **alert** appears in the feed, trend chart rises toward the ISO danger line.
-4. **Acknowledge** the alert, then click **✓ Maintenance Reset** — readings restore,
-   health returns to ~97, alerts clear.
-5. **Manual Analyzer:** click **Critical** preset → instant verdict with evidence.
-   Change one number (e.g. vibration to 1.5) and re-analyze to show it's a real engine.
-6. Try other faults: **Overload** (current + load + temp), **Pressure Anomaly** on
-   Pump P-02 (cavitation), **Lubrication Failure** (oil quality collapses).
-
-Full script + judge Q&A: [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md)
-
----
 
 ## How it works
 
@@ -128,17 +109,7 @@ evidence contains real numbers, RUL healthy > degraded, input validation.
 
 ---
 
-## Honest limits (say this before judges ask)
 
-- Sensor data comes from a **built-in simulator** (random walk + fault degradation),
-  not a real PLC. In a real plant, PLC/SCADA/IoT feeds would POST the same 8 values
-  to `/api/analyze` — the engine doesn't change.
-- Thresholds are standard starting points (ISO 10816 etc.); a real deployment tunes
-  baselines per machine with maintenance engineers and historical failure data.
-- RUL is an extrapolation estimate, not a guarantee — it prioritizes maintenance,
-  it doesn't promise an exact failure hour.
-- Diagnosis is rule-based correlation (explainable, no black box). ML on labelled
-  failure history would be the next step.
 
 ## File map
 
