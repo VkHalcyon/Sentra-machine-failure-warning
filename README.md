@@ -12,11 +12,11 @@ evidence, recommended action, and estimated remaining life (RUL hours).
 
 ---
 
-## Run it (30 seconds, no installs)
+## Run it
 
 You only need Python 3. No `pip install`, no `npm install`, no internet.
 
-**Windows (easiest):** double-click **`START-SENTRA.bat`** — it starts the server
+**Windows:** double-click **`START-SENTRA.bat`** — it starts the server
 and opens your browser.
 
 **Or manually, any OS:**
